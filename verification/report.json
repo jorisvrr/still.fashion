@@ -1,0 +1,332 @@
+{
+  "date": "2026-12-11T15:53:57.116Z",
+  "browser": "Google Chrome (headless, Playwright)",
+  "failures": 0,
+  "results": [
+    {
+      "name": "route / opens directly",
+      "ok": true,
+      "detail": "status 200, active nav \"home\""
+    },
+    {
+      "name": "route /product opens directly",
+      "ok": true,
+      "detail": "status 200, active nav \"product\""
+    },
+    {
+      "name": "route /experience opens directly",
+      "ok": true,
+      "detail": "status 200, active nav \"experience\""
+    },
+    {
+      "name": "route /for-brands opens directly",
+      "ok": true,
+      "detail": "status 200, active nav \"brands\""
+    },
+    {
+      "name": "route /product/ opens directly",
+      "ok": true,
+      "detail": "status 200, active nav \"product\""
+    },
+    {
+      "name": "route /experience?ref=test opens directly",
+      "ok": true,
+      "detail": "status 200, active nav \"experience\""
+    },
+    {
+      "name": "refresh on /experience",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "navigation, back and forward between pages",
+      "ok": true,
+      "detail": "after back: experience, after forward: experience"
+    },
+    {
+      "name": "no console errors while navigating",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown path shows the 404 page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero loads the GLB and draws in WebGL",
+      "ok": true,
+      "detail": "state ready"
+    },
+    {
+      "name": "one image at a time: poster hidden once the canvas draws",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero at 0°",
+      "ok": true,
+      "detail": "progress 0.000, angle 0.00°"
+    },
+    {
+      "name": "hero at 90°",
+      "ok": true,
+      "detail": "progress 0.341, angle 90.04°"
+    },
+    {
+      "name": "hero at 180°",
+      "ok": true,
+      "detail": "progress 0.490, angle 180.03°"
+    },
+    {
+      "name": "hero at 270°",
+      "ok": true,
+      "detail": "progress 0.639, angle 270.01°"
+    },
+    {
+      "name": "hero ends at exactly 0° (front) after one full turn",
+      "ok": true,
+      "detail": "angle 0"
+    },
+    {
+      "name": "front view holds through the end of the scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "turn is complete as soon as the motion range ends",
+      "ok": true,
+      "detail": "p 0.9220 → 0°"
+    },
+    {
+      "name": "scrolling back up reverses the motion exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fast scroll jumps land on the right frame",
+      "ok": true,
+      "detail": "p 0.330 → 84.22° (expected 84.22°)"
+    },
+    {
+      "name": "resize keeps the frame consistent with scroll progress",
+      "ok": true,
+      "detail": "p 0.392, canvas 820×1180"
+    },
+    {
+      "name": "back button restores the hero at the same point",
+      "ok": true,
+      "detail": "before p 0.550, after p 0.550, angle 217.43°"
+    },
+    {
+      "name": "no console errors in the hero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "phone: no horizontal overflow on home",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "experience viewer draws the 3D model",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mouse drag turns the model",
+      "ok": true,
+      "detail": "96.6° after a 120 px drag"
+    },
+    {
+      "name": "Side and Back line up the model",
+      "ok": true,
+      "detail": "side 90.0°, back 180.0°"
+    },
+    {
+      "name": "view buttons show which view is active",
+      "ok": true,
+      "detail": "back"
+    },
+    {
+      "name": "Reset returns to the front",
+      "ok": true,
+      "detail": "0.00°"
+    },
+    {
+      "name": "arrow keys turn the model (slider semantics)",
+      "ok": true,
+      "detail": "30.0°, aria-valuenow 30"
+    },
+    {
+      "name": "Home key returns to the front",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "viewer shows a visible focus ring",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tabs move with arrow keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Details: collar moves the camera in",
+      "ok": true,
+      "detail": "view height 0.27"
+    },
+    {
+      "name": "sheet expands for Details",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "grabber collapses the sheet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "only the modelled sample size is selectable",
+      "ok": true,
+      "detail": "Sample:on S:off M:off L:off XL:off"
+    },
+    {
+      "name": "illustrative example is labelled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no console errors in the viewer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "phone: horizontal drag turns the model, page stays put",
+      "ok": true,
+      "detail": "turned 129.6°, page moved 0px"
+    },
+    {
+      "name": "phone: vertical swipe on the model scrolls the page",
+      "ok": true,
+      "detail": "page moved 309px, angle changed 0.01°"
+    },
+    {
+      "name": "phone: no horizontal overflow on experience",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "product: every image loads",
+      "ok": true,
+      "detail": "8 images"
+    },
+    {
+      "name": "phone: no horizontal overflow on product",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "reduced motion: static hero with a still image",
+      "ok": true,
+      "detail": "story 1610px, canvas none"
+    },
+    {
+      "name": "reduced motion: 3D model is not downloaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion: switch reports animation off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "switch turns the scroll animation on with the keyboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "motion choice is remembered on reload",
+      "ok": true,
+      "detail": "motion-on"
+    },
+    {
+      "name": "switch turns it off again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "loader: poster and progress show while the model loads",
+      "ok": true,
+      "detail": "\"Loading 3D model… 0%\""
+    },
+    {
+      "name": "loader: hands over to 3D when loaded",
+      "ok": true,
+      "detail": "20.6 s at 3 Mbit/s"
+    },
+    {
+      "name": "loader: status clears after loading",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: skip link first, jumps to main content",
+      "ok": true,
+      "detail": "first \"skip-link\", then #name"
+    },
+    {
+      "name": "no WebGL: home falls back to a still image with a note",
+      "ok": true,
+      "detail": "3D isn’t available in this browser, so you’re seeing a still image."
+    },
+    {
+      "name": "no WebGL: viewer switches between still images",
+      "ok": true,
+      "detail": "src /media/poster-side.webp, role img"
+    },
+    {
+      "name": "contact: notice that the form is not connected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contact: empty submit flags required fields and focuses the first",
+      "ok": true,
+      "detail": "invalid name,email,company,message,consent, focus name"
+    },
+    {
+      "name": "contact: inline email validation",
+      "ok": true,
+      "detail": "Enter an email address like name@brand.com."
+    },
+    {
+      "name": "contact: without a destination it never claims the message was sent",
+      "ok": true,
+      "detail": "Not sent. This form isn’t connected to an inbox yet, so your request has stayed on this page. Your text is still in the form."
+    },
+    {
+      "name": "contact: build with a configured endpoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contact: no \"not connected\" notice when configured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contact: server error shows a clear failure and keeps the text",
+      "ok": true,
+      "detail": "Your request wasn’t sent. Check your connection and try again."
+    },
+    {
+      "name": "contact: success only after the endpoint accepts it",
+      "ok": true,
+      "detail": "Request sent. Thanks, Sam. Your request has been sent, and we’ll reply to sam@brand.example. Back to the home page"
+    }
+  ]
+}

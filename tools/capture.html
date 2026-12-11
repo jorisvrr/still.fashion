@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Wardrobe capture (dev only)</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+  import { MannequinStage, loadMannequin } from '/src/js/mannequin.js';
+  const canvas = document.getElementById('c');
+  const stage = new MannequinStage(canvas, { preserveDrawingBuffer: true, maxPixelRatio: 1 });
+  window.captureReady = loadMannequin().then((asset) => { stage.setAsset(asset); return true; });
+  // spec: { w, h, angleDeg, centerX, centerY, viewHeight, scale }
+  // scale renders the drawing buffer at w·scale × h·scale (supersampling); the caller downsizes.
+  window.capture = async (spec) => {
+    await window.captureReady;
+    canvas.style.width = spec.w + 'px';
+    canvas.style.height = spec.h + 'px';
+    stage.maxPixelRatio = 1;
+    stage.resize();
+    const scale = spec.scale || 1;
+    stage.renderer.setPixelRatio(scale);
+    stage.renderer.setSize(spec.w, spec.h, false);
+    stage.setView({ angle: spec.angleDeg * Math.PI / 180, centerX: spec.centerX ?? 0, centerY: spec.centerY, viewHeight: spec.viewHeight });
+    stage.render();
+    return canvas.toDataURL('image/png');
+  };
+</script>
+</body>
+</html>

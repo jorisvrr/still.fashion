@@ -1,0 +1,27 @@
+{
+  "name": "wardrobe-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node ./node_modules/vite/bin/vite.js",
+    "build": "node ./node_modules/vite/bin/vite.js build",
+    "preview": "node ./node_modules/vite/bin/vite.js preview --host --port 4180",
+    "model": "node ./scripts/build-model.mjs",
+    "media": "node ./scripts/capture-media.mjs",
+    "verify": "node ./scripts/verify.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.66.0",
+    "sharp": "^0.35.6",
+    "three-mesh-bvh": "^0.10.1",
+    "vite": "^8.4.2"
+  }
+}

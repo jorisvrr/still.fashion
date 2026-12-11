@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.local
+.DS_Store
+test-results/
+# The 49 MB source model is kept locally; the web copies in public/models are built from it.
+source-model/*.glb
+source-model/.cache/
