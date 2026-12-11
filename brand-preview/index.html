@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>still. — identity (local review)</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+  <header class="intro">
+    <p class="local">Local review page · not part of the production build</p>
+    <h1>still. — final identity</h1>
+    <p class="lead">Direction 04, Halves. The standalone s keeps its two opposing half-discs. The wordmark is rebuilt so that all five letters share one baseline and one top line. Three variations follow, differing only in stem weight and spacing. Variation A is applied to the site and to every asset below. Changing <code>DEFAULT_VARIANT</code> in <code>src/brand/logo.js</code> and running <code>node scripts/build-brand.mjs</code> switches everything at once.</p>
+  </header>
+
+  <section class="block" aria-labelledby="from-title">
+    <h2 id="from-title">From the approved concept to an equal-height wordmark</h2>
+    <div class="from-to">
+      <figure class="card"><div class="stage" id="approved"></div><figcaption>Approved concept 04: a small s set beside taller letters</figcaption></figure>
+      <figure class="card"><div class="stage" id="refined"></div><figcaption>Refined: one baseline, one top line, geometry rebuilt (not stretched)</figcaption></figure>
+    </div>
+    <ul class="notes-list">
+      <li>The s is two half-discs at full height. The upper one curves out to the left and the lower one to the right, meeting on one vertical line, so its 1 : 2 proportion is the standalone symbol’s.</li>
+      <li>The round forms (the s, the dot and the period) overshoot the lines by 1.4 % and 0.7 %, so they look as tall as the flat stems.</li>
+      <li>The t’s crossbar is 84 % of the stem weight, because horizontals look heavier. Its left arm reaches back over the flat upper side of the s, so the pair sits close without touching.</li>
+      <li>The i’s dot is 116 % of a stem, because a disc looks smaller than a square. It sits inside the top line, and the crossbar starts where the i’s stem does.</li>
+      <li>The period is small, a stem’s width, and sits on the baseline.</li>
+      <li>Spacing is set per pair. Stem to stem gets the most space, the t’s arm to the i gets the least.</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="var-title">
+    <h2 id="var-title">Three variations</h2>
+    <div id="variants" class="variants"></div>
+  </section>
+
+  <section class="block" aria-labelledby="assets-title">
+    <h2 id="assets-title">Asset system</h2>
+    <p class="sub">The real files in <code>public/</code>, built by <code>scripts/build-brand.mjs</code> from the same geometry.</p>
+    <div class="assets" id="assets"></div>
+  </section>
+
+  <section class="block" aria-labelledby="sys-title">
+    <h2 id="sys-title">Colour</h2>
+    <div class="swatches">
+      <div style="--c:#111111" class="dark-label"><span>Ink</span><code>#111111</code></div>
+      <div style="--c:#F7F7F5"><span>Paper</span><code>#F7F7F5</code></div>
+      <div style="--c:#D6D5D1"><span>Stone</span><code>#D6D5D1</code></div>
+      <div style="--c:#737373" class="dark-label"><span>Graphite</span><code>#737373</code></div>
+      <div style="--c:#FFFFFF"><span>White</span><code>#FFFFFF</code></div>
+    </div>
+  </section>
+
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>

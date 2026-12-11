@@ -16,8 +16,8 @@ try {
     const [path, frag] = raw.split('#');
     const full = frag?.startsWith('full');
     await page.goto(server.url + path, { waitUntil: 'load' });
-    if (path === '/' ) await page.waitForFunction(() => window.__wardrobeHero?.state !== 'loading', null, { timeout: 30000 }).catch(() => {});
-    if (path === '/experience') await page.waitForFunction(() => window.__wardrobeViewer?.state !== 'loading', null, { timeout: 30000 }).catch(() => {});
+    if (path === '/' ) await page.waitForFunction(() => window.__stillHero?.state !== 'loading', null, { timeout: 30000 }).catch(() => {});
+    if (path === '/experience') await page.waitForFunction(() => window.__stillViewer?.state !== 'loading', null, { timeout: 30000 }).catch(() => {});
     if (frag?.startsWith('p=')) {
       const p = parseFloat(frag.slice(2));
       await page.evaluate((p) => {

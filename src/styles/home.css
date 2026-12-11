@@ -377,7 +377,7 @@
 .benefit-list li { padding-top: var(--space-5); border-top: 1px solid var(--line-strong); }
 .benefit-list p { margin-top: var(--space-2); color: var(--ink-2); max-width: 30ch; }
 
-/* A Wardrobe view inside a store's product page (illustration) */
+/* The 3D view inside a store's product page (illustration) */
 .brand-fit { padding: var(--space-9) 0; }
 .brand-fit-head { max-width: 40rem; margin-bottom: var(--space-7); }
 .brand-fit-head .lead { margin-top: var(--space-4); }

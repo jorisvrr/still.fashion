@@ -1,4 +1,4 @@
-// Builds the web copies of the Wardrobe mannequin from the source GLB.
+// Builds the web copies of the mannequin from the source GLB.
 //
 // The geometry is the source mesh, unchanged in topology: positions, normals and
 // UVs are only quantised and meshopt-compressed (EXT_meshopt_compression).
@@ -15,7 +15,7 @@
 //   RETOUCH_DUMP=f   writes the retouched atlas to f (PNG)
 //   ONLY=4k          builds only the 4K file (faster while iterating)
 //
-// Writes public/models/wardrobe.glb (4K textures) and public/models/wardrobe-2k.glb.
+// Writes public/models/mannequin.glb (4K textures) and public/models/mannequin-2k.glb.
 
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, EXTMeshoptCompression, EXTTextureWebP } from '@gltf-transform/extensions';
@@ -141,5 +141,5 @@ async function build(size, file) {
 }
 
 fs.mkdirSync(outDir, { recursive: true });
-await build(4096, 'wardrobe.glb');
-if (process.env.ONLY !== '4k') await build(2048, 'wardrobe-2k.glb');
+await build(4096, 'mannequin.glb');
+if (process.env.ONLY !== '4k') await build(2048, 'mannequin-2k.glb');

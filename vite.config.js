@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
+import { wordmarkSvg } from './src/brand/logo.js';
 
 // Four real pages. Each route is its own HTML file (product/index.html, …), so
 // opening, refreshing and back/forward work on static hosts that serve a
@@ -15,11 +17,19 @@ const pages = {
 
 const partial = (name) => readFileSync(resolve(import.meta.dirname, 'src/partials', name), 'utf8');
 
+// Favicons and app icons (files built by scripts/build-brand.mjs).
+const ICONS = [
+  '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">',
+  '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+  '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+  '<link rel="manifest" href="/site.webmanifest">',
+].join('\n  ');
+
 // Injects the shared header and footer, and marks the current page in the nav
 // at build time, so the active state is in the HTML before any script runs.
 function sitePartials() {
   return {
-    name: 'wardrobe-partials',
+    name: 'still-partials',
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
@@ -30,7 +40,15 @@ function sitePartials() {
         );
         return html
           .replace('<!-- site-header -->', header)
-          .replace('<!-- site-footer -->', partial('footer.html'));
+          .replace('<!-- site-footer -->', partial('footer.html'))
+          // The logo is inline SVG drawn from src/brand/logo.js: no font, no extra request.
+          .replace('<!-- wordmark:nav -->', wordmarkSvg({ title: '', attrs: 'class="wordmark" focusable="false"' }))
+          .replace('<!-- wordmark:footer -->', wordmarkSvg({ attrs: 'class="wordmark"' }))
+          .replace('<link rel="icon" href="/favicon.svg" type="image/svg+xml">', ICONS)
+          .replace(
+            '<meta property="og:image" content="https://still.fashion/media/og.png">',
+            '<meta property="og:image" content="https://still.fashion/media/og.png">\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">\n  <meta property="og:image:alt" content="still. — The fitting room. Reimagined.">',
+          );
       },
     },
   };
@@ -48,7 +66,7 @@ function cleanUrls() {
     next();
   };
   return {
-    name: 'wardrobe-clean-urls',
+    name: 'still-clean-urls',
     configureServer(server) { server.middlewares.use(rewrite); },
     configurePreviewServer(server) {
       server.middlewares.use(rewrite);
@@ -66,7 +84,8 @@ function cleanUrls() {
 
 export default defineConfig({
   appType: 'mpa',
-  plugins: [sitePartials(), cleanUrls()],
+  // React only compiles the Liquid Glass island (src/glass/); the pages stay vanilla JS.
+  plugins: [react({ include: /src\/glass\/.*\.[jt]sx?$/ }), sitePartials(), cleanUrls()],
   build: {
     target: 'es2020',
     assetsInlineLimit: 0,

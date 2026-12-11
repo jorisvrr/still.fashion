@@ -40,13 +40,9 @@ try {
       .png()
       .toBuffer();
     if (shot.name === 'og-model') {
-      // 1200×630 social image: model on the right, white ground.
-      const model = await sharp(png).toBuffer();
-      await sharp({ create: { width: 1200, height: 630, channels: 4, background: '#ffffff' } })
-        .composite([{ input: model, left: 540, top: 0 }])
-        .png({ compressionLevel: 9 })
-        .toFile(path.join(out, 'og.png'));
-      console.log('og.png');
+      // The model for the social image. scripts/build-brand.mjs composes public/media/og.png from it.
+      await sharp(png).png({ compressionLevel: 9 }).toFile(path.join(root, 'src/brand/og-model.png'));
+      console.log('src/brand/og-model.png (run node scripts/build-brand.mjs next)');
       continue;
     }
     await sharp(png).webp({ quality: shot.name.startsWith('poster') ? 86 : 88, alphaQuality: 100, effort: 6 })

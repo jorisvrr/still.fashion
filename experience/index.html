@@ -3,11 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Experience — Wardrobe</title>
+  <title>Experience — still.</title>
   <meta name="description" content="A different way to discover a garment. Turn it. Explore it. Get closer to the details that make it unique.">
+  <link rel="canonical" href="https://still.fashion/experience">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Experience — Wardrobe">
-  <meta property="og:image" content="/media/og.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="still.">
+  <meta property="og:url" content="https://still.fashion/experience">
+  <meta property="og:title" content="Experience — still.">
+  <meta property="og:description" content="A different way to discover a garment. Turn it. Explore it. Get closer to the details that make it unique.">
+  <meta property="og:image" content="https://still.fashion/media/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="/media/poster-front.webp">
   <link rel="stylesheet" href="/src/styles/base.css">
@@ -38,23 +44,23 @@
           </div>
 
           <div class="toolbar">
-            <p class="angle-chip" id="angle-chip" aria-hidden="true">Front</p>
-            <button class="round-button" id="reset" type="button" aria-label="Reset to front view">
+            <p class="angle-chip" id="angle-chip" aria-hidden="true" data-glass="clear" data-glass-still data-glass-over3d data-glass-tint="0.6"><span id="angle-label">Front</span></p>
+            <button class="round-button" id="reset" type="button" aria-label="Reset to front view" data-glass="clear" data-glass-pull data-glass-over3d data-glass-tint="0.6">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 10a5.8 5.8 0 1 0 1.9-4.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5.4 2.8v3.3h3.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
-          <p class="drag-hint" id="drag-hint" aria-hidden="true">
+          <p class="drag-hint" id="drag-hint" aria-hidden="true" data-glass="clear" data-glass-still data-glass-over3d data-glass-tint="0.7">
             <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M5 2 1 6l4 4M19 2l4 4-4 4M1 6h22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Drag to turn
           </p>
           <p class="viewer-status" id="viewer-status" role="status" aria-live="polite"></p>
 
-          <div class="sheet" id="sheet" data-detent="low">
+          <div class="sheet" id="sheet" data-detent="low" data-glass="clear" data-glass-still data-glass-over3d data-glass-tint="0.8" data-glass-blur="6">
             <div class="sheet-head" id="sheet-head">
               <button class="grabber" id="grabber" type="button" aria-expanded="false" aria-controls="panels">
                 <span class="visually-hidden" id="grabber-label">Expand panel</span>
               </button>
-              <div class="tabs" role="tablist" aria-label="Viewer panel">
+              <div class="tabs" role="tablist" aria-label="Viewer panel" data-glass="lens">
                 <button role="tab" id="tab-view" aria-selected="true" aria-controls="panel-view" tabindex="0">View</button>
                 <button role="tab" id="tab-details" aria-selected="false" aria-controls="panel-details" tabindex="-1">Details</button>
                 <button role="tab" id="tab-size" aria-selected="false" aria-controls="panel-size" tabindex="-1">Size</button>
@@ -64,10 +70,10 @@
 
             <div class="panels" id="panels">
               <section class="panel" role="tabpanel" id="panel-view" aria-labelledby="tab-view" tabindex="0">
-                <div class="segmented" role="group" aria-label="Camera angle">
-                  <button type="button" data-view="front" aria-pressed="true">Front</button>
-                  <button type="button" data-view="side" aria-pressed="false">Side</button>
-                  <button type="button" data-view="back" aria-pressed="false">Back</button>
+                <div class="segmented" role="radiogroup" aria-label="Camera angle" data-glass="lens">
+                  <button type="button" role="radio" data-view="front" aria-checked="true" tabindex="0">Front</button>
+                  <button type="button" role="radio" data-view="side" aria-checked="false" tabindex="-1">Side</button>
+                  <button type="button" role="radio" data-view="back" aria-checked="false" tabindex="-1">Back</button>
                 </div>
                 <div class="explain" aria-live="polite">
                   <h2 class="explain-title" id="view-title">Front</h2>
@@ -113,8 +119,8 @@
 
     <section class="sizing-next wrap" aria-labelledby="next-title">
       <h2 id="next-title">Imagine it with your collection.</h2>
-      <p class="lead">Discover what the Wardrobe experience could look like with your own garments.</p>
-      <a class="button" href="/for-brands">Request a demo</a>
+      <p class="lead">Discover what the still. experience could look like with your own garments.</p>
+      <a class="button" data-glass="tinted" data-glass-pull href="/for-brands">Request a demo</a>
     </section>
   </main>
   <!-- site-footer -->

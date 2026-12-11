@@ -142,7 +142,7 @@ form.addEventListener('submit', async (e) => {
     sent.hidden = false;
     sent.focus();
   } catch (err) {
-    console.warn('[wardrobe] contact form:', err);
+    console.warn('[still] contact form:', err);
     showStatus('error', `<strong>Your request wasn’t sent.</strong> Check your connection and try again.${CONTACT_EMAIL ? ` If it keeps failing, email ${emailLink()}.` : ''}`);
     statusBox.focus();
   } finally {

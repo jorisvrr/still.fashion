@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdcdc"/></linearGradient>
+    <filter id="d" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12.288" stdDeviation="14.336" flood-color="#000" flood-opacity=".5"/></filter>
+  </defs><rect width="1024" height="1024" rx="0" fill="url(#b)"/><rect width="1024" height="1024" rx="0" fill="url(#h)"/><rect x="4.096" y="4.096" width="1015.808" height="1015.808" rx="0" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="8.192"/><path fill="url(#s)" filter="url(#d)" d="M512 225.28A143.36 143.36 0 0 0 512 512ZM512 512A143.36 143.36 0 0 1 512 798.72Z"/></svg>

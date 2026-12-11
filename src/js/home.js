@@ -4,6 +4,8 @@
 
 import { heroFrame, beatWindows, beatAmount, clamp01 } from './hero-path.js';
 import { motionEnabled, setMotionEnabled, onMotionChange } from './motion-pref.js';
+import { showLoading, showText } from '../brand/loader.js';
+import { glass3DFrame, glass3DSettled, glassPreservesBuffer } from './glass.js';
 
 const root = document.documentElement;
 const story = document.getElementById('story');
@@ -25,7 +27,7 @@ let loadStarted = false;
 let queued = false;
 let animated = motionEnabled();
 const debug = { progress: 0, angleDeg: 0, state: 'loading', frames: 0 };
-window.__wardrobeHero = debug;
+window.__stillHero = debug;
 
 function setState(state) {
   stage.dataset.state = state;
@@ -90,7 +92,8 @@ function draw() {
     drawn = three.render();
   }
   if (drawn) {
-    if (stage.dataset.state !== 'ready') setState('ready');
+    glass3DFrame();
+    if (stage.dataset.state !== 'ready') { setState('ready'); glass3DSettled(); }
   } else {
     placePoster(frame, w, h);
   }
@@ -117,8 +120,9 @@ function requestDraw() {
   requestAnimationFrame(draw);
 }
 
-function showStatus(text) {
-  status.textContent = text;
+function showStatus(text, loading = false) {
+  if (loading) showLoading(status, text);
+  else showText(status, text);
   status.hidden = !text;
 }
 
@@ -128,7 +132,7 @@ async function loadThree() {
   // Show the loading label only if loading takes a moment, then with progress.
   let labelShown = false;
   let percent = 0;
-  const label = () => showStatus(`Loading 3D model… ${percent}%`);
+  const label = () => showStatus(`Loading 3D model… ${percent}%`, true);
   const timer = setTimeout(() => { labelShown = true; label(); }, 450);
   try {
     const mod = await import('./mannequin.js');
@@ -138,6 +142,8 @@ async function loadThree() {
       if (labelShown) label();
     });
     const s = new mod.MannequinStage(canvas, {
+      // Liquid Glass reads this canvas to refract the model; it must keep its picture.
+      preserveDrawingBuffer: glassPreservesBuffer(),
       onContextLost: () => { three = null; setState('loading'); requestDraw(); },
       onContextRestored: () => { three = s; requestDraw(); },
     });
@@ -148,7 +154,7 @@ async function loadThree() {
     requestDraw();
   } catch (err) {
     clearTimeout(timer);
-    console.warn('[wardrobe] 3D unavailable:', err);
+    console.warn('[still] 3D unavailable:', err);
     useFallback(err.code === 'nowebgl'
       ? '3D isn’t available in this browser, so you’re seeing a still image.'
       : 'The 3D model couldn’t load, so you’re seeing a still image.');
@@ -157,6 +163,7 @@ async function loadThree() {
 
 function useFallback(message) {
   setState('fallback');
+  glass3DSettled();
   animated = false;
   root.classList.add('hero-static');
   root.classList.remove('motion-on');
@@ -181,6 +188,7 @@ function applyMotion(on) {
   motionSwitch.setAttribute('aria-checked', String(on));
   if (!animated) {
     resetBeats();
+    glass3DSettled();
     return;
   }
   loadThree();

@@ -1,4 +1,4 @@
-/* Wardrobe — shared tokens, type, navigation and controls.
+/* still. — shared tokens, type, navigation and controls.
    Palette kept from the existing site (white, near-black ink, one blue),
    expressed in OKLCH. Neutrals lean very slightly toward the accent hue. */
 
@@ -198,7 +198,11 @@ p { text-wrap: pretty; }
   white-space: nowrap;
   transition: background-color var(--dur-press) ease-out, color var(--dur-press) ease-out, transform var(--dur-press) ease-out;
 }
-.site-nav a.nav-brand { color: var(--ink); font-weight: 650; letter-spacing: -0.01em; }
+.site-nav a.nav-brand { color: var(--ink); padding-inline: 17px; }
+
+/* The wordmark is inline SVG (src/brand/logo.js); it takes the link's colour. */
+.wordmark { display: block; width: auto; fill: currentColor; }
+.site-nav .wordmark { height: 15px; }
 .site-nav a[aria-current="page"] {
   background: var(--ink);
   color: var(--white);
@@ -209,7 +213,6 @@ p { text-wrap: pretty; }
 }
 @media (max-width: 420px) {
   .site-nav a { padding: 0 11px; font-size: 0.85rem; }
-  .site-nav a.nav-brand svg { display: none; }
 }
 @media (max-width: 350px) {
   .site-nav a { padding: 0 8px; }
@@ -287,11 +290,31 @@ main { display: block; }
   max-width: var(--content);
   margin: 0 auto;
 }
-.footer-brand { color: var(--ink); font-weight: 650; }
-.footer-brand span { margin-left: var(--space-2); color: var(--muted); font-weight: 400; }
+.footer-brand { display: flex; align-items: center; color: var(--ink); }
+.footer-brand .wordmark { height: 16px; }
+.footer-meta { margin-left: var(--space-3); color: var(--muted); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
 .site-footer nav a { text-decoration: none; padding-block: 6px; }
 .site-footer nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Branded loading indicator (src/brand/loader.js): a half turn, then a pause. */
+.still-loader { display: inline-block; flex: none; width: 7px; height: 14px; fill: currentColor; transform-origin: 50% 50%; animation: still-turn 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.is-loading { display: inline-flex; align-items: center; gap: 9px; }
+@keyframes still-turn { 0%, 30% { transform: rotate(0); } 70%, 100% { transform: rotate(180deg); } }
+@keyframes still-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+/* ——— Liquid Glass (src/glass/island.jsx) ———
+   Until the glass has drawn, and on the CSS tier (html[data-glass-tier="off"]), every element keeps
+   its own translucent look. Once a layer draws, the library sets data-glass-ready on its host
+   and clears the host's own fill, border, shadow and backdrop-filter. */
+/* The glass's own colour (the library reads --glass-tint; without it, the colour of the surface
+   behind). Light glass everywhere, except the dark hint over the model. */
+[data-glass] { --glass-tint: #ffffff; }
+[data-glass].drag-hint { --glass-tint: #161616; }
+[data-glass-lens] .tab-indicator { display: none; }
+[data-glass-lens] [role="tab"], [data-glass-lens] [role="radio"] { position: relative; isolation: isolate; }
+.glass-highlight { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+[data-glass-moving] .glass-highlight { opacity: 0; }
 
 /* Accessibility preferences */
 @media (prefers-reduced-transparency: reduce) {
@@ -305,6 +328,9 @@ main { display: block; }
   *, *::before, *::after { scroll-behavior: auto !important; }
   .button, .site-nav a { transition: background-color var(--dur-press) linear; }
   .button:active, .site-nav a:active { transform: none; }
+  .still-loader { animation: none; }
+  .still-loader .half-a { animation: still-breathe 1.6s ease-in-out infinite; }
+  .still-loader .half-b { animation: still-breathe 1.6s ease-in-out -0.8s infinite; }
 }
 
 .keep { display: inline-block; }

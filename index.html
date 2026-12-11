@@ -3,12 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Wardrobe — The fitting room. Reimagined.</title>
+  <title>still. — The fitting room. Reimagined.</title>
   <meta name="description" content="An interactive 3D fitting experience for fashion brands. Designed to bring customers closer to every garment.">
+  <link rel="canonical" href="https://still.fashion/">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Wardrobe — The fitting room. Reimagined.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="still.">
+  <meta property="og:url" content="https://still.fashion/">
+  <meta property="og:title" content="still. — The fitting room. Reimagined.">
   <meta property="og:description" content="An interactive 3D fitting experience for fashion brands. Designed to bring customers closer to every garment.">
-  <meta property="og:image" content="/media/og.png">
+  <meta property="og:image" content="https://still.fashion/media/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="/media/poster-front.webp" fetchpriority="high">
   <link rel="stylesheet" href="/src/styles/base.css">
@@ -17,7 +22,7 @@
     // Decide static vs animated before first paint, so the hero never flashes.
     (function () {
       var stored = null;
-      try { stored = localStorage.getItem('wardrobe-motion'); } catch (e) {}
+      try { stored = localStorage.getItem('still-motion'); } catch (e) {}
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       var off = stored ? stored === 'off' : reduce;
       document.documentElement.classList.add(off ? 'motion-off' : 'motion-on');
@@ -37,7 +42,7 @@
         <div class="copy intro" data-beat="0">
           <h1 id="hero-title"><span class="keep">The fitting room.</span> Reimagined.</h1>
           <p class="lead">An interactive 3D fitting experience for fashion brands. Designed to bring customers closer to every garment.</p>
-          <a class="button intro-cta" href="/experience">Explore the demo
+          <a class="button intro-cta" data-glass="tinted" data-glass-pull data-glass-over3d href="/experience">Explore the demo
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
@@ -65,7 +70,7 @@
         <div class="hero-controls">
           <p class="scroll-hint" aria-hidden="true"><span class="hint-dot"></span><span class="hint-label">Scroll to turn</span></p>
           <div class="status" id="hero-status" role="status" aria-live="polite"></div>
-          <button class="motion-switch" id="motion-switch" type="button" role="switch" aria-checked="true">
+          <button class="motion-switch" id="motion-switch" type="button" role="switch" aria-checked="true" data-glass="clear" data-glass-over3d data-glass-tint="0.55">
             <span class="switch-label">Scroll animation</span>
             <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
           </button>
@@ -79,7 +84,7 @@
         <header class="gap-head">
           <h2 id="gap-title">Some things a photograph can’t tell you.</h2>
           <p class="lead">How a garment falls. Where it sits. How its proportions change between sizes. Online shopping leaves customers to imagine the details that matter most.</p>
-          <p class="gap-answer">Wardrobe brings those details into view.</p>
+          <p class="gap-answer">Our 3D fitting experience brings those details into view.</p>
         </header>
 
         <div class="compare">
@@ -96,7 +101,7 @@
               <img class="square" src="/media/detail-collar.webp" width="1100" height="1100" alt="Close-up of the ribbed crewneck collar." loading="lazy">
               <img class="square" src="/media/detail-hem.webp" width="1100" height="1100" alt="Close-up of the loose jeans breaking over the shoes." loading="lazy">
             </div>
-            <figcaption><strong>Wardrobe</strong> Every angle, and the details up close. <a class="text-link" href="/experience">Turn it yourself</a></figcaption>
+            <figcaption><strong>still.</strong> Every angle, and the details up close. <a class="text-link" href="/experience">Turn it yourself</a></figcaption>
           </figure>
         </div>
       </div>
@@ -162,7 +167,7 @@
               </div>
             </div>
           </div>
-          <figcaption class="small muted">Illustration. The store, product name and price are placeholders; the 3D view is rendered from the Wardrobe demo model.</figcaption>
+          <figcaption class="small muted">Illustration. The store, product name and price are placeholders; the 3D view is rendered from our demo model.</figcaption>
         </figure>
 
         <ul class="store-notes" role="list">
@@ -176,8 +181,8 @@
     <section class="closing" aria-labelledby="closing-title">
       <div class="wrap narrow">
         <h2 id="closing-title"><span class="keep">Your collection.</span> <span class="keep">A new perspective.</span></h2>
-        <p class="lead">Discover what the Wardrobe experience could look like with your own garments.</p>
-        <a class="button" href="/for-brands">Request a demo
+        <p class="lead">Discover what the still. experience could look like with your own garments.</p>
+        <a class="button" data-glass="tinted" data-glass-pull href="/for-brands">Request a demo
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>

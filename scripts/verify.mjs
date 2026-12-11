@@ -30,15 +30,15 @@ async function scrollHero(page, p) {
     window.scrollTo(0, Math.round(story.offsetTop + p * range));
   }, p);
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-  return page.evaluate(() => ({ ...window.__wardrobeHero }));
+  return page.evaluate(() => ({ ...window.__stillHero }));
 }
 async function waitHeroReady(page) {
-  await page.waitForFunction(() => window.__wardrobeHero && window.__wardrobeHero.state !== 'loading', null, { timeout: 60000 });
-  return page.evaluate(() => window.__wardrobeHero.state);
+  await page.waitForFunction(() => window.__stillHero && window.__stillHero.state !== 'loading', null, { timeout: 60000 });
+  return page.evaluate(() => window.__stillHero.state);
 }
 async function waitViewerSettled(page) {
   await page.waitForFunction(() => {
-    const v = window.__wardrobeViewer;
+    const v = window.__stillViewer;
     return v && !v.animating && Math.abs(v.angleDeg - v.targetDeg) < 0.01;
   }, null, { timeout: 10000 });
   await wait(80);
@@ -138,7 +138,7 @@ try {
       }, p);
     }
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-    const jump = await page.evaluate(() => ({ ...window.__wardrobeHero }));
+    const jump = await page.evaluate(() => ({ ...window.__stillHero }));
     const expected = (turnAngle(jump.progress) * 180) / Math.PI;
     check('fast scroll jumps land on the right frame', Math.abs(jump.angleDeg - expected) < 1e-6, `p ${jump.progress.toFixed(3)} → ${jump.angleDeg.toFixed(2)}° (expected ${expected.toFixed(2)}°)`);
 
@@ -146,7 +146,7 @@ try {
     await scrollHero(page, 0.45);
     await page.setViewportSize({ width: 820, height: 1180 });
     await wait(150);
-    const r1 = await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r({ ...window.__wardrobeHero })))));
+    const r1 = await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r({ ...window.__stillHero })))));
     const exp1 = (turnAngle(r1.progress) * 180) / Math.PI;
     const canvasSize = await page.$eval('#hero-canvas', (c) => [c.clientWidth, c.clientHeight]);
     check('resize keeps the frame consistent with scroll progress', Math.abs(r1.angleDeg - exp1) < 1e-6 && canvasSize[0] === 820, `p ${r1.progress.toFixed(3)}, canvas ${canvasSize.join('×')}`);
@@ -160,9 +160,9 @@ try {
     await page.goBack();
     await page.waitForURL(base + '/');
     await waitHeroReady(page);
-    await page.waitForFunction(() => window.__wardrobeHero.progress > 0.1, null, { timeout: 5000 }).catch(() => {});
+    await page.waitForFunction(() => window.__stillHero.progress > 0.1, null, { timeout: 5000 }).catch(() => {});
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-    const after = await page.evaluate(() => ({ ...window.__wardrobeHero }));
+    const after = await page.evaluate(() => ({ ...window.__stillHero }));
     const expAfter = (turnAngle(after.progress) * 180) / Math.PI;
     check('back button restores the hero at the same point', Math.abs(after.progress - before.progress) < 0.01 && Math.abs(after.angleDeg - expAfter) < 1e-6,
       `before p ${before.progress.toFixed(3)}, after p ${after.progress.toFixed(3)}, angle ${after.angleDeg.toFixed(2)}°`);
@@ -199,45 +199,45 @@ try {
     const errors = [];
     collectErrors(page, errors);
     await page.goto(base + '/experience');
-    await page.waitForFunction(() => window.__wardrobeViewer?.state === 'ready', null, { timeout: 60000 });
+    await page.waitForFunction(() => window.__stillViewer?.state === 'ready', null, { timeout: 60000 });
     check('experience viewer draws the 3D model', true);
     const vp = await page.$eval('#viewport', (el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });
     const cx = vp.x + vp.w / 2, cy = vp.y + vp.h * 0.35;
     await page.mouse.move(cx, cy);
     await page.mouse.down();
     for (let i = 1; i <= 12; i++) await page.mouse.move(cx - i * 10, cy, { steps: 1 });
-    const during = await page.evaluate(() => window.__wardrobeViewer.angleDeg);
+    const during = await page.evaluate(() => window.__stillViewer.angleDeg);
     await page.mouse.up();
     check('mouse drag turns the model', during > 20, `${during.toFixed(1)}° after a 120 px drag`);
     await waitViewerSettled(page);
 
     await page.click('[data-view="side"]');
     await waitViewerSettled(page);
-    const side = await page.evaluate(() => window.__wardrobeViewer.angleDeg);
+    const side = await page.evaluate(() => window.__stillViewer.angleDeg);
     await page.screenshot({ path: path.join(out, 'experience-side.png') });
     await page.click('[data-view="back"]');
     await waitViewerSettled(page);
-    const back = await page.evaluate(() => window.__wardrobeViewer.angleDeg);
+    const back = await page.evaluate(() => window.__stillViewer.angleDeg);
     await page.screenshot({ path: path.join(out, 'experience-back.png') });
     check('Side and Back line up the model', nearAngle(side, 90, 0.1) && nearAngle(back, 180, 0.1), `side ${angleMod(side).toFixed(1)}°, back ${angleMod(back).toFixed(1)}°`);
-    const pressed = await page.$$eval('[data-view][aria-pressed="true"]', (b) => b.map((x) => x.dataset.view));
+    const pressed = await page.$$eval('[data-view][aria-checked="true"]', (b) => b.map((x) => x.dataset.view));
     check('view buttons show which view is active', pressed.length === 1 && pressed[0] === 'back', pressed.join(','));
 
     await page.click('#reset');
     await waitViewerSettled(page);
-    const reset = await page.evaluate(() => window.__wardrobeViewer.angleDeg);
+    const reset = await page.evaluate(() => window.__stillViewer.angleDeg);
     check('Reset returns to the front', nearAngle(reset, 0, 0.1), `${angleMod(reset).toFixed(2)}°`);
 
     await page.focus('#viewport');
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
     await waitViewerSettled(page);
-    const keyAngle = await page.evaluate(() => window.__wardrobeViewer.angleDeg);
+    const keyAngle = await page.evaluate(() => window.__stillViewer.angleDeg);
     const valuenow = await page.getAttribute('#viewport', 'aria-valuenow');
     check('arrow keys turn the model (slider semantics)', nearAngle(keyAngle, 30, 0.1) && valuenow === '30', `${angleMod(keyAngle).toFixed(1)}°, aria-valuenow ${valuenow}`);
     await page.keyboard.press('Home');
     await waitViewerSettled(page);
-    check('Home key returns to the front', nearAngle(await page.evaluate(() => window.__wardrobeViewer.angleDeg), 0, 0.1));
+    check('Home key returns to the front', nearAngle(await page.evaluate(() => window.__stillViewer.angleDeg), 0, 0.1));
     const focusRing = await page.$eval('#viewport', (el) => getComputedStyle(el).boxShadow !== 'none');
     check('viewer shows a visible focus ring', focusRing);
 
@@ -249,7 +249,7 @@ try {
     await page.waitForTimeout(450);
     await page.click('[data-detail="collar"]');
     await waitViewerSettled(page);
-    const det = await page.evaluate(() => ({ d: window.__wardrobeViewer.detail, f: window.__wardrobeViewer.frame }));
+    const det = await page.evaluate(() => ({ d: window.__stillViewer.detail, f: window.__stillViewer.frame }));
     await page.screenshot({ path: path.join(out, 'experience-detail-collar.png') });
     check('Details: collar moves the camera in', det.d === 'collar' && det.f.h < 0.4, `view height ${det.f.h.toFixed(2)}`);
     await page.click('[data-detail="shoes"]');
@@ -276,7 +276,7 @@ try {
     const ctx = await browser.newContext(MOBILE);
     const page = await ctx.newPage();
     await page.goto(base + '/experience');
-    await page.waitForFunction(() => window.__wardrobeViewer?.state === 'ready', null, { timeout: 60000 });
+    await page.waitForFunction(() => window.__stillViewer?.state === 'ready', null, { timeout: 60000 });
     await page.evaluate(() => document.getElementById('viewer').scrollIntoView({ block: 'start' }));
     await page.evaluate(() => window.scrollBy(0, -80));
     await wait(200);
@@ -293,17 +293,17 @@ try {
     };
     const start = { x: vp.x + vp.w / 2, y: vp.y + vp.h * 0.35 };
     const scroll0 = await page.evaluate(() => scrollY);
-    const angle0 = await page.evaluate(() => window.__wardrobeViewer.angleDeg);
+    const angle0 = await page.evaluate(() => window.__stillViewer.angleDeg);
     await touch(start, { x: start.x - 140, y: start.y });
     await wait(900);
-    const angle1 = await page.evaluate(() => window.__wardrobeViewer.angleDeg);
+    const angle1 = await page.evaluate(() => window.__stillViewer.angleDeg);
     const scroll1 = await page.evaluate(() => scrollY);
     check('phone: horizontal drag turns the model, page stays put', Math.abs(angle1 - angle0) > 20 && Math.abs(scroll1 - scroll0) < 2,
       `turned ${(angle1 - angle0).toFixed(1)}°, page moved ${scroll1 - scroll0}px`);
     await touch(start, { x: start.x, y: start.y - 220 }, 10);
     await wait(900);
     const scroll2 = await page.evaluate(() => scrollY);
-    const angle2 = await page.evaluate(() => window.__wardrobeViewer.angleDeg);
+    const angle2 = await page.evaluate(() => window.__stillViewer.angleDeg);
     check('phone: vertical swipe on the model scrolls the page', scroll2 - scroll1 > 40 && Math.abs(angle2 - angle1) < 1,
       `page moved ${scroll2 - scroll1}px, angle changed ${(angle2 - angle1).toFixed(2)}°`);
     await page.evaluate(() => document.getElementById('viewer').scrollIntoView({ block: 'end' }));
@@ -351,7 +351,7 @@ try {
     await page.focus('#motion-switch');
     await page.keyboard.press('Space');
     await waitHeroReady(page);
-    const on = await page.evaluate(() => ({ cls: document.documentElement.className, checked: document.getElementById('motion-switch').getAttribute('aria-checked'), state: window.__wardrobeHero.state }));
+    const on = await page.evaluate(() => ({ cls: document.documentElement.className, checked: document.getElementById('motion-switch').getAttribute('aria-checked'), state: window.__stillHero.state }));
     check('switch turns the scroll animation on with the keyboard', on.cls.includes('motion-on') && on.checked === 'true' && on.state === 'ready');
     await page.reload();
     await wait(300);
@@ -376,11 +376,11 @@ try {
     const mid = await page.evaluate(() => ({
       text: document.getElementById('hero-status').textContent,
       poster: document.getElementById('poster').complete && getComputedStyle(document.getElementById('poster')).visibility === 'visible',
-      state: window.__wardrobeHero.state,
+      state: window.__stillHero.state,
     }));
     await page.screenshot({ path: path.join(out, 'loader-slow-network.png') });
     check('loader: poster and progress show while the model loads', mid.poster && mid.state === 'loading', `"${mid.text}"`);
-    await page.waitForFunction(() => window.__wardrobeHero.state === 'ready', null, { timeout: 120000 });
+    await page.waitForFunction(() => window.__stillHero.state === 'ready', null, { timeout: 120000 });
     check('loader: hands over to 3D when loaded', true, `${((Date.now() - t0) / 1000).toFixed(1)} s at 3 Mbit/s`);
     const statusAfter = await page.textContent('#hero-status');
     check('loader: status clears after loading', statusAfter.trim() === '');
@@ -401,6 +401,98 @@ try {
     check('keyboard: skip link first, jumps to main content', first.includes('skip-link') && afterSkip === '#main' && next === 'name', `first "${first}", then #${next}`);
     await ctx.close();
   }
+
+  // 9b. Identity and Liquid Glass
+  {
+    const ctx = await browser.newContext(DESKTOP);
+    const page = await ctx.newPage();
+    const errors = [];
+    collectErrors(page, errors);
+    await page.goto(base + '/product');
+    const brand = await page.evaluate(() => ({
+      nav: !!document.querySelector('.nav-brand svg.wordmark path'),
+      footer: !!document.querySelector('.footer-brand svg.wordmark[aria-label="still."]'),
+      icons: ['link[rel="icon"][href="/favicon.ico"]', 'link[rel="icon"][href="/favicon.svg"]', 'link[rel="apple-touch-icon"]', 'link[rel="manifest"]'].every((q) => document.querySelector(q)),
+      og: document.querySelector('meta[property="og:image:width"]')?.content === '1200',
+    }));
+    const files = await Promise.all(['/favicon.ico', '/apple-touch-icon.png', '/site.webmanifest', '/brand/still-wordmark-black.svg', '/media/og.png'].map((f) => page.request.get(base + f).then((r) => r.status())));
+    check('brand: SVG wordmark in nav and footer, icons and sharing image linked and served', brand.nav && brand.footer && brand.icons && brand.og && files.every((s) => s === 200), JSON.stringify({ ...brand, files }));
+
+    // Full tier: official glass mounts on the viewer and refracts the 3D frames.
+    await page.goto(base + '/experience?glass=full');
+    await page.waitForFunction(() => window.__stillGlass?.mounted && document.querySelector('#sheet[data-glass-ready]') && document.querySelector('.segmented[data-glass-lens]'), null, { timeout: 30000 });
+    const mounted = await page.evaluate(() => ({
+      tier: window.__stillGlass.tier,
+      ready: ['.site-nav nav', '#angle-chip', '#reset', '#sheet'].every((q) => document.querySelector(q)?.hasAttribute('data-glass-ready')),
+      preserve: document.getElementById('viewer-canvas').getContext('webgl2')?.getContextAttributes().preserveDrawingBuffer,
+    }));
+    check('glass: full tier mounts the official glass on the nav and the viewer controls', mounted.tier === 'full' && mounted.ready && mounted.preserve === true, JSON.stringify(mounted));
+    const before = await page.evaluate(() => ({ r: window.__stillGlass.refreshes, f: window.__stillGlass.frames3D }));
+    const vp = await page.locator('#viewport').boundingBox();
+    await page.mouse.move(vp.x + vp.width / 2, vp.y + vp.height * 0.35);
+    await page.mouse.down();
+    for (let i = 0; i < 20; i++) { await page.mouse.move(vp.x + vp.width / 2 + i * 8, vp.y + vp.height * 0.35); await wait(16); }
+    await page.mouse.up();
+    await waitViewerSettled(page);
+    await wait(300);
+    const during = await page.evaluate(() => ({ r: window.__stillGlass.refreshes, f: window.__stillGlass.frames3D }));
+    await wait(1000);
+    const idle = await page.evaluate(() => window.__stillGlass.refreshes);
+    check('glass: refraction follows the 3D frames, and stops when the model is still',
+      during.f - before.f > 10 && during.r - before.r >= (during.f - before.f) * 0.8 && idle === during.r,
+      `${during.f - before.f} 3D frames, ${during.r - before.r} refreshes, ${idle - during.r} while still`);
+    await page.click('[data-view="side"]');
+    await wait(900);
+    const lens = await page.evaluate(() => ({
+      checked: document.querySelector('[data-view="side"]').getAttribute('aria-checked'),
+      highlight: !!document.querySelector('[data-view="side"] [data-glass-highlight]'),
+    }));
+    check('glass: the segmented control is a radiogroup with the official lens', lens.checked === 'true' && lens.highlight, JSON.stringify(lens));
+    await page.screenshot({ path: path.join(out, 'glass-experience-full.png') });
+
+    // Step down to the CSS materials at runtime (what the governor does on a slow device).
+    await page.evaluate(() => window.__stillGlass.stepDown('off'));
+    await wait(200);
+    const off = await page.evaluate(() => ({
+      island: !!document.getElementById('glass-island'),
+      ready: document.querySelectorAll('[data-glass-ready]').length,
+      highlights: document.querySelectorAll('[data-glass-highlight]').length,
+      sheetBg: getComputedStyle(document.getElementById('sheet')).backgroundColor,
+    }));
+    check('glass: stepping down to off restores the CSS look', !off.island && off.ready === 0 && off.highlights === 0 && off.sheetBg !== 'rgba(0, 0, 0, 0)', JSON.stringify(off));
+    check('glass: no console errors with glass on', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+  {
+    // CSS tier: React and the glass engine are never downloaded.
+    const ctx = await browser.newContext(MOBILE);
+    const page = await ctx.newPage();
+    const requests = [];
+    page.on('request', (r) => requests.push(r.url()));
+    await page.goto(base + '/experience?glass=off');
+    await page.waitForFunction(() => window.__stillViewer?.state === 'ready', null, { timeout: 60000 });
+    await wait(2500);
+    const res = await page.evaluate(() => ({
+      tier: document.documentElement.dataset.glassTier,
+      preserve: document.getElementById('viewer-canvas').getContext('webgl2')?.getContextAttributes().preserveDrawingBuffer,
+      ready: document.querySelectorAll('[data-glass-ready]').length,
+    }));
+    const island = requests.some((u) => /island/.test(u));
+    await page.screenshot({ path: path.join(out, 'glass-experience-css-mobile.png') });
+    check('glass: the CSS tier loads no glass code and keeps a plain 3D canvas', res.tier === 'off' && res.preserve === false && res.ready === 0 && !island, JSON.stringify({ ...res, island }));
+    await ctx.close();
+  }
+  {
+    // Reduced transparency: CSS materials, decided before anything loads.
+    const ctx = await browser.newContext(DESKTOP);
+    const page = await ctx.newPage();
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
+    await page.goto(base + '/');
+    const tier = await page.evaluate(() => [document.documentElement.dataset.glassTier, window.__stillGlass.reason]);
+    check('glass: reduced transparency gets the CSS tier', tier[0] === 'off', tier.join(' — '));
+    await ctx.close();
+  }
 } finally {
   await browser.close();
   server.stop();
@@ -414,12 +506,12 @@ try {
     const ctx = await noGL.newContext(DESKTOP);
     const page = await ctx.newPage();
     await page.goto(server2.url + '/');
-    await page.waitForFunction(() => window.__wardrobeHero?.state === 'fallback', null, { timeout: 30000 });
+    await page.waitForFunction(() => window.__stillHero?.state === 'fallback', null, { timeout: 30000 });
     const h = await page.evaluate(() => ({ text: document.getElementById('hero-status').textContent, cls: document.documentElement.className, poster: document.getElementById('poster').naturalWidth > 0 }));
     check('no WebGL: home falls back to a still image with a note', h.cls.includes('hero-static') && h.poster && /isn’t available/.test(h.text), h.text);
     await page.screenshot({ path: path.join(out, 'no-webgl-home.png') });
     await page.goto(server2.url + '/experience');
-    await page.waitForFunction(() => window.__wardrobeViewer?.state === 'fallback', null, { timeout: 30000 });
+    await page.waitForFunction(() => window.__stillViewer?.state === 'fallback', null, { timeout: 30000 });
     await page.click('[data-view="side"]');
     await wait(200);
     const src = await page.getAttribute('#viewer-poster', 'src');

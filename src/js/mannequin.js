@@ -30,7 +30,7 @@ export function modelUrl() {
   const conn = navigator.connection;
   const light = (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''))) ||
     (navigator.deviceMemory && navigator.deviceMemory < 4);
-  return `${base}models/${light ? 'wardrobe-2k.glb' : 'wardrobe.glb'}`;
+  return `${base}models/${light ? 'mannequin-2k.glb' : 'mannequin.glb'}`;
 }
 
 // Coarsest mip level the shader may sample (see the fragment shader). Exported for checks.

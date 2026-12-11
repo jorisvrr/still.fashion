@@ -7,3 +7,6 @@ test-results/
 # The 49 MB source model is kept locally; the web copies in public/models are built from it.
 source-model/*.glb
 source-model/.cache/
+
+# Local Liquid Glass proof of concept; the integration lives in src/glass.
+labs/

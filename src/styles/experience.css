@@ -276,13 +276,20 @@
   transition: background-color 180ms ease-out, color 180ms ease-out, box-shadow 180ms ease-out, transform var(--dur-press) ease-out;
 }
 .segmented button:active, .sizes button:not(:disabled):active { transform: scale(0.96); }
-.segmented button[aria-pressed="true"], .sizes button[aria-pressed="true"] {
+.segmented button[aria-checked="true"], .sizes button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--white);
   font-weight: 620;
 }
+/* Lens mode (Liquid Glass): the selected fill moves into the highlight the lens travels from. */
+.tabs .glass-highlight { background: var(--white); box-shadow: 0 1px 3px oklch(0.2 0.02 264 / 0.12), 0 0 0 0.5px oklch(0.2 0.02 264 / 0.04); }
+.segmented .glass-highlight { background: var(--ink); }
+.segmented[data-glass-lens] button[aria-checked="true"] { background: transparent; }
+.segmented[data-glass-traveling] button[aria-checked="true"] { color: var(--ink-2); background: var(--surface-2); }
+.tabs[data-glass-traveling] [role="tab"][aria-selected="true"] { color: var(--ink-2); }
+
 @media (hover: hover) and (pointer: fine) {
-  .segmented button:not([aria-pressed="true"]):hover { background: oklch(0.915 0.005 264); color: var(--ink); }
+  .segmented button:not([aria-checked="true"]):hover { background: oklch(0.915 0.005 264); color: var(--ink); }
 }
 .sizes button:disabled {
   background: none;

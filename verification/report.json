@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11T15:53:57.116Z",
+  "date": "2026-12-11T17:50:29.320Z",
   "browser": "Google Chrome (headless, Playwright)",
   "failures": 0,
   "results": [
@@ -206,12 +206,12 @@
     {
       "name": "phone: horizontal drag turns the model, page stays put",
       "ok": true,
-      "detail": "turned 129.6°, page moved 0px"
+      "detail": "turned 129.5°, page moved 0px"
     },
     {
       "name": "phone: vertical swipe on the model scrolls the page",
       "ok": true,
-      "detail": "page moved 309px, angle changed 0.01°"
+      "detail": "page moved 205px, angle changed 0.01°"
     },
     {
       "name": "phone: no horizontal overflow on experience",
@@ -266,7 +266,7 @@
     {
       "name": "loader: hands over to 3D when loaded",
       "ok": true,
-      "detail": "20.6 s at 3 Mbit/s"
+      "detail": "20.9 s at 3 Mbit/s"
     },
     {
       "name": "loader: status clears after loading",
@@ -277,6 +277,46 @@
       "name": "keyboard: skip link first, jumps to main content",
       "ok": true,
       "detail": "first \"skip-link\", then #name"
+    },
+    {
+      "name": "brand: SVG wordmark in nav and footer, icons and sharing image linked and served",
+      "ok": true,
+      "detail": "{\"nav\":true,\"footer\":true,\"icons\":true,\"og\":true,\"files\":[200,200,200,200,200]}"
+    },
+    {
+      "name": "glass: full tier mounts the official glass on the nav and the viewer controls",
+      "ok": true,
+      "detail": "{\"tier\":\"full\",\"ready\":true,\"preserve\":true}"
+    },
+    {
+      "name": "glass: refraction follows the 3D frames, and stops when the model is still",
+      "ok": true,
+      "detail": "96 3D frames, 97 refreshes, 0 while still"
+    },
+    {
+      "name": "glass: the segmented control is a radiogroup with the official lens",
+      "ok": true,
+      "detail": "{\"checked\":\"true\",\"highlight\":true}"
+    },
+    {
+      "name": "glass: stepping down to off restores the CSS look",
+      "ok": true,
+      "detail": "{\"island\":false,\"ready\":0,\"highlights\":0,\"sheetBg\":\"lab(100 0 0)\"}"
+    },
+    {
+      "name": "glass: no console errors with glass on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "glass: the CSS tier loads no glass code and keeps a plain 3D canvas",
+      "ok": true,
+      "detail": "{\"tier\":\"off\",\"preserve\":false,\"ready\":0,\"island\":false}"
+    },
+    {
+      "name": "glass: reduced transparency gets the CSS tier",
+      "ok": true,
+      "detail": "off — reduced transparency"
     },
     {
       "name": "no WebGL: home falls back to a still image with a note",

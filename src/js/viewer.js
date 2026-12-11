@@ -3,6 +3,8 @@
 
 import { Spring, project, rubberband, VelocityTracker } from './spring.js';
 import { motionEnabled, onMotionChange } from './motion-pref.js';
+import { showLoading, showText } from '../brand/loader.js';
+import { glass3DFrame, glass3DSettled, glassPreservesBuffer } from './glass.js';
 
 const TAU = Math.PI * 2;
 const DEG = Math.PI / 180;
@@ -12,7 +14,8 @@ const viewer = $('#viewer');
 const viewport = $('#viewport');
 const canvas = $('#viewer-canvas');
 const poster = $('#viewer-poster');
-const chip = $('#angle-chip');
+// The chip's text lives in a span: the chip itself also holds its glass canvas.
+const chip = $('#angle-label');
 const resetButton = $('#reset');
 const hint = $('#drag-hint');
 const status = $('#viewer-status');
@@ -97,7 +100,7 @@ let detents = { low: 240, high: 460 };
 let detent = 'low';
 let target = FULL;
 
-window.__wardrobeViewer = {
+window.__stillViewer = {
   get angleDeg() { return angle.value / DEG; },
   get targetDeg() { return angle.target / DEG; },
   get detail() { return detail; },
@@ -166,7 +169,10 @@ function draw() {
   if (three) {
     three.resize();
     three.setView({ angle: angle.value, centerX: cam.centerX, centerY: cam.centerY, viewHeight: cam.viewHeight });
-    if (three.render() && viewer.dataset.state === 'loading') viewer.dataset.state = 'ready';
+    if (three.render()) {
+      glass3DFrame();
+      if (viewer.dataset.state === 'loading') { viewer.dataset.state = 'ready'; glass3DSettled(); }
+    }
   } else if (!fallback) {
     placePoster(cam);
   }
@@ -217,7 +223,10 @@ function updateReadouts() {
     viewport.setAttribute('aria-valuenow', String(deg));
     viewport.setAttribute('aria-valuetext', view ? `${VIEWS[view].label} view` : `Turned ${deg} degrees`);
   }
-  viewButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+  viewButtons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.view === view)));
+  // One tab stop for the radiogroup: the checked option, or the first when none is.
+  const focusable = viewButtons.find((b) => b.dataset.view === view) || viewButtons[0];
+  viewButtons.forEach((b) => { b.tabIndex = b === focusable ? 0 : -1; });
   if (view) {
     viewTitle.textContent = VIEWS[view].label;
     viewText.textContent = VIEWS[view].text;
@@ -297,7 +306,18 @@ function hideHint() {
   hint.classList.add('is-hidden');
 }
 
-viewButtons.forEach((b) => b.addEventListener('click', () => selectView(b.dataset.view)));
+viewButtons.forEach((b, i) => {
+  b.addEventListener('click', () => selectView(b.dataset.view));
+  // Radiogroup keys: arrows move the choice and the focus together.
+  b.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = viewButtons[(i + step + viewButtons.length) % viewButtons.length];
+    selectView(next.dataset.view);
+    next.focus();
+  });
+});
 detailButtons.forEach((b) => b.addEventListener('click', () => selectDetail(b.dataset.detail)));
 resetButton.addEventListener('click', reset);
 
@@ -496,20 +516,25 @@ tabs.forEach((tab) => {
 });
 
 // ——— Loading ———
-function showStatus(text) { status.textContent = text; }
+function showStatus(text, loading = false) {
+  if (loading) showLoading(status, text);
+  else showText(status, text);
+}
 
 async function load() {
   let labelShown = false;
   let percent = 0;
-  const timer = setTimeout(() => { labelShown = true; showStatus(`Loading 3D model… ${percent}%`); }, 450);
+  const timer = setTimeout(() => { labelShown = true; showStatus(`Loading 3D model… ${percent}%`, true); }, 450);
   try {
     const mod = await import('./mannequin.js');
     if (!mod.hasWebGL2()) throw Object.assign(new Error('WebGL 2 unavailable'), { code: 'nowebgl' });
     const asset = await mod.loadMannequin((f) => {
       percent = Math.round(f * 100);
-      if (labelShown) showStatus(`Loading 3D model… ${percent}%`);
+      if (labelShown) showStatus(`Loading 3D model… ${percent}%`, true);
     });
     const s = new mod.MannequinStage(canvas, {
+      // Liquid Glass reads this canvas to refract the model; it must keep its picture.
+      preserveDrawingBuffer: glassPreservesBuffer(),
       onContextLost: () => { three = null; viewer.dataset.state = 'loading'; kick(); },
       onContextRestored: () => { three = s; kick(); },
     });
@@ -520,7 +545,7 @@ async function load() {
     kick();
   } catch (err) {
     clearTimeout(timer);
-    console.warn('[wardrobe] 3D unavailable:', err);
+    console.warn('[still] 3D unavailable:', err);
     useStills(err.code === 'nowebgl'
       ? 'Still images: 3D isn’t available in this browser.'
       : 'Still images: the 3D model couldn’t load.');
@@ -528,6 +553,7 @@ async function load() {
 }
 
 function useStills(message) {
+  glass3DSettled();
   fallback = true;
   viewer.dataset.state = 'fallback';
   viewport.setAttribute('role', 'img');
